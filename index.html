@@ -29,7 +29,7 @@
     </div>
 
     <div class="section">
-        <h2 class="section-title">🎬 Movies (SDE Movieplex)</h2>
+        <h2 class="section-title">🎬 Movies</h2>
         <div class="scroll-row" id="movies-container"></div>
     </div>
 
@@ -46,145 +46,38 @@
     </div>
 
     <script>
-        // ⚠️ YAHAN SDE MOVIEPLEX KI PLAYLIST ID DAALO (UU... wali)
-        const SDE_PLAYLIST_ID = UUb5_PoKVkJy3DxhuuRpCyHQ
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KukuFam</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #000; color: #fff; font-family: Arial, sans-serif; }
-        .header { padding: 15px 5%; display: flex; justify-content: space-between; background: #111; position: sticky; top: 0; }
-        .logo { font-size: 24px; font-weight: bold; color: #ff0050; }
-        .section { padding: 20px 5%; }
-        .section-title { margin-bottom: 15px; }
-        .scroll-row { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; }
-        .card { min-width: 140px; cursor: pointer; }
-        .card img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
-        .card-title { font-size: 12px; text-align: center; margin-top: 5px; color: #ccc; }
-        
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; justify-content: center; align-items: center; }
-        .modal-content { width: 90%; max-width: 800px; position: relative; }
-        .close-btn { position: absolute; top: -40px; right: 0; color: white; font-size: 30px; cursor: pointer; }
-        iframe { width: 100%; height: 450px; border: none; border-radius: 10px; }
-    </style>
-</head>
-<body>
+        // Yahan apne YouTube video IDs daalo
+        const moviesIDs = [
+            "dQw4w9WgXcQ", 
+            "9bZkp7q19f0", 
+            "kJQP7kiw5Fk"
+        ];
 
-    <div class="header">
-        <div class="logo">Kuku<span style="color:white;">Fam</span></div>
-    </div>
+        const cartoonsIDs = [
+            "3tmd-ClpJxA", 
+            "JGwWNGJdvx8",
+            "RgKAFK5djSk"
+        ];
 
-    <div class="section">
-        <h2 class="section-title">🎬 Movies (SDE Movieplex)</h2>
-        <div class="scroll-row" id="movies-container"></div>
-    </div>
-
-    <div class="section">
-        <h2 class="section-title">🎨 Cartoons</h2>
-        <div class="scroll-row" id="cartoons-container"></div>
-    </div>
-
-    <div id="videoModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closePlayer()">&times;</span>
-            <iframe id="videoPlayer" src="" allowfullscreen></iframe>
-        </div>
-    </div>
-
-    <script>
-        // ⚠️ YAHAN SDE MOVIEPLEX KI PLAYLIST ID DAALO (UU... wali)
-        const SDE_PLAYLIST_ID =  
-
-        // Fake data (jab tak asli ID nahi daalte)
-        const dummyMovies = Array(20).fill().map((_, i) => ({ 
-            id: "dQw4w9WgXcQ", 
-            title: `Movie ${i+1}` 
-        }));
-
-     const moviesData = SDE_PLAYLIST_ID !== "UUb5_PoKVkJy3DxhuuRpCyHQ" ? [{ id: SDE_PLAYLIST_ID, title: "SDE Movieplex (All Movies)" }] : dummyMovies;
-
-        function renderCards(data, containerId, prefix) {
+        function renderCards(ids, containerId, prefix) {
             const container = document.getElementById(containerId);
             let html = '';
-            data.forEach((item, index) => {
-                let thumbnail = item.id.startsWith('UU') ? 
-                    'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=500&auto=format&fit=crop' : 
-                    `https://img.youtube.com/vi/${item.id}/mqdefault.jpg`;
-
+            ids.forEach((id, index) => {
                 html += `
-                <div class="card" onclick="openPlayer('${item.id}')">
-                    <img src="${thumbnail}" alt="${item.title}">
-                    <div class="card-title">${item.title}</div>
+                <div class="card" onclick="openPlayer('${id}')">
+                    <img src="https://img.youtube.com/vi/${id}/mqdefault.jpg" alt="${prefix} ${index+1}">
+                    <div class="card-title">${prefix} ${index+1}</div>
                 </div>
                 `;
             });
             container.innerHTML = html;
         }
 
-        renderCards(moviesData, 'movies-container', 'Movie');
-        renderCards(dummyMovies.slice(0,10), 'cartoons-container', 'Cartoon');
+        renderCards(moviesIDs, 'movies-container', 'Movie');
+        renderCards(cartoonsIDs, 'cartoons-container', 'Cartoon');
 
         function openPlayer(videoId) {
-            let embedUrl;
-            if (videoId.startsWith('UU')) {
-                embedUrl = `https://www.youtube.com/embed/videoseries?list=${videoId}&autoplay=1`;
-            } else {
-                embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-            }
-            document.getElementById('videoPlayer').src = embedUrl;
-            document.getElementById('videoModal').style.display = 'flex';
-        }
-
-        function closePlayer() {
-            document.getElementById('videoPlayer').src = "";
-            document.getElementById('videoModal').style.display = 'none';
-        }
-    </script>
-</body>
-</html> 
-
-        // Fake data (jab tak asli ID nahi daalte)
-        const dummyMovies = Array(20).fill().map((_, i) => ({ 
-            id: "dQw4w9WgXcQ", 
-            title: `Movie ${i+1}` 
-        }));
-
-        const moviesData = SDE_PLAYLIST_ID !== "UCb5_PoKVkJy3DxhuuRpCyHQUCb5
-            [{ id: SDE_PLAYLIST_ID, title: "SDE Movieplex (All Movies)" }] : 
-            dummyMovies;
-
-        function renderCards(data, containerId, prefix) {
-            const container = document.getElementById(containerId);
-            let html = '';
-            data.forEach((item, index) => {
-                let thumbnail = item.id.startsWith('UU') ? 
-                    'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=500&auto=format&fit=crop' : 
-                    `https://img.youtube.com/vi/${item.id}/mqdefault.jpg`;
-
-                html += `
-                <div class="card" onclick="openPlayer('${item.id}')">
-                    <img src="${thumbnail}" alt="${item.title}">
-                    <div class="card-title">${item.title}</div>
-                </div>
-                `;
-            });
-            container.innerHTML = html;
-        }
-
-        renderCards(moviesData, 'movies-container', 'Movie');
-        renderCards(dummyMovies.slice(0,10), 'cartoons-container', 'Cartoon');
-
-        function openPlayer(videoId) {
-            let embedUrl;
-            if (videoId.startsWith('UU')) {
-                embedUrl = `https://www.youtube.com/embed/videoseries?list=${videoId}&autoplay=1`;
-            } else {
-                embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-            }
-            document.getElementById('videoPlayer').src = embedUrl;
+            document.getElementById('videoPlayer').src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
             document.getElementById('videoModal').style.display = 'flex';
         }
 
