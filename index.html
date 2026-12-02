@@ -3,56 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KukuFam - Audio & Shows</title>
+    <title>KukuFam - 500 Videos</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { background-color: #000; color: #fff; font-family: 'Arial', sans-serif; overflow-x: hidden; }
         
-        /* Header */
         .header { padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; background: #111; position: sticky; top: 0; z-index: 100; }
         .logo { font-size: 28px; font-weight: bold; color: #ff0050; }
         .logo span { color: white; }
-        .nav-links { display: flex; gap: 20px; font-size: 14px; }
-        .nav-links a { color: #fff; text-decoration: none; }
-        .nav-links a:hover { color: #ff0050; }
-        .login-btn { background: #ff0050; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; font-weight: bold; }
-
-        /* Hero Banner */
-        .hero { height: 400px; background: linear-gradient(to right, #000 30%, transparent), url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1920&auto=format&fit=crop') center/cover; display: flex; align-items: center; padding: 0 5%; }
-        .hero-content { max-width: 500px; }
-        .hero h1 { font-size: 48px; margin-bottom: 10px; }
-        .hero p { color: #ccc; margin-bottom: 20px; line-height: 1.5; }
-        .play-btn { background: #ff0050; color: white; border: none; padding: 12px 24px; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-
-        /* Section Layout */
-        .section { padding: 30px 5%; }
-        .section-title { font-size: 22px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
         
-        /* Horizontal Scroll Container */
-        .scroll-row { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 20px; scrollbar-width: none; }
-        .scroll-row::-webkit-scrollbar { display: none; }
+        .section { padding: 20px 5%; }
+        .section-title { margin-bottom: 15px; }
+        
+        /* Grid Layout */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
 
         /* Cards */
-        .card { position: relative; min-width: 160px; max-width: 160px; border-radius: 8px; overflow: hidden; cursor: pointer; transition: transform 0.3s; }
+        .card { position: relative; border-radius: 8px; overflow: hidden; cursor: pointer; transition: transform 0.3s; }
         .card:hover { transform: scale(1.05); }
-        .card img { width: 100%; height: 240px; object-fit: cover; border-radius: 8px; }
-        
-        /* Numbered Cards (Top 5) */
-        .numbered-card { position: relative; min-width: 160px; max-width: 160px; display: flex; align-items: flex-end; }
-        .numbered-card img { width: 100%; height: 240px; object-fit: cover; border-radius: 8px; }
-        .number-text { position: absolute; bottom: -10px; left: -10px; font-size: 100px; font-weight: bold; color: white; text-shadow: 2px 2px 10px black; z-index: 2; -webkit-text-stroke: 3px black; }
-        
-        /* Hover Overlay */
-        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); opacity: 0; transition: opacity 0.3s; display: flex; flex-direction: column; justify-content: flex-end; padding: 15px; }
-        .card:hover .overlay, .numbered-card:hover .overlay { opacity: 1; }
-        .overlay h4 { margin-bottom: 5px; font-size: 16px; }
-        .overlay p { font-size: 12px; color: #ccc; margin-bottom: 10px; }
-        .overlay button { background: #ff0050; color: white; border: none; padding: 8px; border-radius: 4px; font-weight: bold; cursor: pointer; width: 100%; }
-        
-        .card-title { margin-top: 5px; font-size: 14px; text-align: center; }
+        .card img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; }
+        .card-title { margin-top: 5px; font-size: 13px; text-align: center; color: #ccc; }
 
         /* Video Player Modal */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; justify-content: center; align-items: center; }
         .modal-content { width: 90%; max-width: 800px; position: relative; }
         .close-btn { position: absolute; top: -40px; right: 0; color: white; font-size: 30px; cursor: pointer; }
         iframe { width: 100%; height: 450px; border: none; border-radius: 10px; }
@@ -62,116 +35,59 @@
 
     <div class="header">
         <div class="logo">Kuku<span>Fam</span></div>
-        <div class="nav-links">
-            <a href="#">Popular</a>
-            <a href="#">Audiobooks</a>
-            <a href="#">Originals</a>
-            <a href="#">New & Hot</a>
-        </div>
-        <button class="login-btn">Log In</button>
-    </div>
-
-    <div class="hero">
-        <div class="hero-content">
-            <h1>PAKAL CHUPPAI</h1>
-            <p>A horror thriller audio series. Unlock 3 Day Free Trial of exclusive premium membership for just ₹1!</p>
-            <button class="play-btn" onclick="openPlayer('dQw4w9WgXcQ')">▶ Start Free Trial</button>
-        </div>
     </div>
 
     <div class="section">
-        <h2 class="section-title">Top Shows</h2>
-        <div class="scroll-row">
-            <div class="numbered-card">
-                <span class="number-text">1</span>
-                <img src="https://images.unsplash.com/photo-1555448248-2571daf6344b?q=80&w=500&auto=format&fit=crop" alt="Show 1">
-                <div class="overlay">
-                    <h4>9 Principles Of Financial Management</h4>
-                    <p>Business, Finance</p>
-                    <button onclick="openPlayer('dQw4w9WgXcQ')">Play Now</button>
-                </div>
-            </div>
-            <div class="numbered-card">
-                <span class="number-text">2</span>
-                <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=500&auto=format&fit=crop" alt="Show 2">
-                <div class="overlay">
-                    <h4>Detective Ajay - Passenger</h4>
-                    <p>Mystery, Thriller</p>
-                    <button onclick="openPlayer('9bZkp7q19f0')">Play Now</button>
-                </div>
-            </div>
-            <div class="numbered-card">
-                <span class="number-text">3</span>
-                <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?q=80&w=500&auto=format&fit=crop" alt="Show 3">
-                <div class="overlay">
-                    <h4>Humnashkal</h4>
-                    <p>Drama, Romance</p>
-                    <button onclick="openPlayer('kJQP7kiw5Fk')">Play Now</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2 class="section-title">More Recommended</h2>
-        <div class="scroll-row">
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1505682634904-1da3c4e2e3b7?q=80&w=500&auto=format&fit=crop" alt="Show 6">
-                <div class="overlay">
-                    <h4>The Half Death</h4>
-                    <p>Murder Mystery, Police</p>
-                    <button onclick="openPlayer('3tmd-ClpJxA')">Play Now</button>
-                </div>
-                <div class="card-title">The Half Death</div>
-            </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?q=80&w=500&auto=format&fit=crop" alt="Show 7">
-                <div class="overlay">
-                    <h4>Smoke and Ashes</h4>
-                    <p>Analysis, History</p>
-                    <button onclick="openPlayer('JGwWNGJdvx8')">Play Now</button>
-                </div>
-                <div class="card-title">Smoke and Ashes</div>
-            </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=500&auto=format&fit=crop" alt="Show 8">
-                <div class="overlay">
-                    <h4>Broadcast 24</h4>
-                    <p>Time Travel, Framed</p>
-                    <button onclick="openPlayer('RgKAFK5djSk')">Play Now</button>
-                </div>
-                <div class="card-title">Broadcast 24</div>
-            </div>
-        </div>
+        <h2 class="section-title">🎬 All Videos (500)</h2>
+        <div class="grid" id="video-container"></div>
     </div>
 
     <div id="videoModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closePlayer()">&times;</span>
-            <iframe id="videoPlayer" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            <iframe id="videoPlayer" src="" allowfullscreen></iframe>
         </div>
     </div>
 
     <script>
+        // 20 dummy video IDs (Ye har 20 videos ke baad repeat hongi)
+        const baseIDs = [
+            "dQw4w9WgXcQ", "9bZkp7q19f0", "kJQP7kiw5Fk", "3tmd-ClpJxA", "JGwWNGJdvx8",
+            "RgKAFK5djSk", "OPf0YbXqDm0", "CevxZvSJLk8", "09R8_2nJtjg", "fRh_vgS2dFE",
+            "7wtfhZwyrcc", "nfWlot6h_JM", "PT2_F-1esPk", "kffacxfA7G4", "u2wS1F0w3P8",
+            "2Vv-BfVoq4g", "hT_nvWreIhg", "60ItHLz5WEA", "e-ORhEE9VVg", "YQHsXMglC9A"
+        ];
+
+        // 500 IDs generate karo
+        const allIDs = [];
+        for (let i = 0; i < 500; i++) {
+            allIDs.push(baseIDs[i % baseIDs.length]);
+        }
+
+        function renderCards(ids, containerId) {
+            const container = document.getElementById(containerId);
+            let html = '';
+            ids.forEach((id, index) => {
+                html += `
+                <div class="card" onclick="openPlayer('${id}')">
+                    <img src="https://img.youtube.com/vi/${id}/mqdefault.jpg" alt="Video ${index+1}">
+                    <div class="card-title">Video ${index+1}</div>
+                </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        renderCards(allIDs, 'video-container');
+
         function openPlayer(videoId) {
-            const modal = document.getElementById('videoModal');
-            const player = document.getElementById('videoPlayer');
-            player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-            modal.style.display = 'flex';
+            document.getElementById('videoPlayer').src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            document.getElementById('videoModal').style.display = 'flex';
         }
 
         function closePlayer() {
-            const modal = document.getElementById('videoModal');
-            const player = document.getElementById('videoPlayer');
-            player.src = ""; 
-            modal.style.display = 'none';
-        }
-
-        window.onclick = function(event) {
-            const modal = document.getElementById('videoModal');
-            if (event.target == modal) {
-                closePlayer();
-            }
+            document.getElementById('videoPlayer').src = "";
+            document.getElementById('videoModal').style.display = 'none';
         }
     </script>
 </body>
