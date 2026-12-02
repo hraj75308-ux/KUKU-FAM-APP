@@ -3,39 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KukuFam - Movies, Cartoons & Serials</title>
+    <title>KukuFam - Movies & Cartoons</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { background-color: #000; color: #fff; font-family: 'Arial', sans-serif; overflow-x: hidden; }
         
-        /* Header */
         .header { padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; background: #111; position: sticky; top: 0; z-index: 100; }
         .logo { font-size: 28px; font-weight: bold; color: #ff0050; }
         .logo span { color: white; }
         .nav-links { display: flex; gap: 20px; font-size: 14px; }
         .nav-links a { color: #fff; text-decoration: none; }
-        .nav-links a:hover { color: #ff0050; }
         
-        /* Hero Banner */
         .hero { height: 350px; background: linear-gradient(to right, #000 30%, transparent), url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1920&auto=format&fit=crop') center/cover; display: flex; align-items: center; padding: 0 5%; }
         .hero h1 { font-size: 42px; margin-bottom: 10px; }
-        .hero p { color: #ccc; margin-bottom: 20px; }
         .play-btn { background: #ff0050; color: white; border: none; padding: 10px 20px; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; }
 
-        /* Section Layout */
         .section { padding: 20px 5%; }
-        .section-title { font-size: 22px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .section-title { font-size: 22px; margin-bottom: 15px; }
         
-        /* Horizontal Scroll Container */
         .scroll-row { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 20px; scrollbar-width: none; }
         .scroll-row::-webkit-scrollbar { display: none; }
 
-        /* Cards */
         .card { position: relative; min-width: 150px; max-width: 150px; border-radius: 8px; overflow: hidden; cursor: pointer; transition: transform 0.3s; }
         .card:hover { transform: scale(1.05); }
         .card img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; }
         
-        /* Hover Overlay */
         .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); opacity: 0; transition: opacity 0.3s; display: flex; flex-direction: column; justify-content: flex-end; padding: 15px; }
         .card:hover .overlay { opacity: 1; }
         .overlay h4 { margin-bottom: 5px; font-size: 14px; }
@@ -52,7 +44,6 @@
 </head>
 <body>
 
-    <!-- Header -->
     <div class="header">
         <div class="logo">Kuku<span>Fam</span></div>
         <div class="nav-links">
@@ -63,31 +54,22 @@
         </div>
     </div>
 
-    <!-- Hero Banner -->
     <div class="hero">
         <div>
             <h1>Welcome to KukuFam</h1>
-            <p>Watch Movies, Cartoons and Serials for Free</p>
+            <p>Watch Movies and Cartoons for Free</p>
             <button class="play-btn" onclick="openPlayer('dQw4w9WgXcQ')">▶ Watch Now</button>
         </div>
     </div>
 
-    <!-- MOVIES SECTION (200 Items) -->
     <div class="section">
         <h2 class="section-title">🎬 Popular Movies</h2>
         <div class="scroll-row" id="movies-container"></div>
     </div>
 
-    <!-- CARTOONS SECTION (100 Items) -->
     <div class="section">
         <h2 class="section-title">🎨 Popular Cartoons</h2>
         <div class="scroll-row" id="cartoons-container"></div>
-    </div>
-
-    <!-- SERIALS SECTION (40 Items) -->
-    <div class="section">
-        <h2 class="section-title">📺 Popular Serials</h2>
-        <div class="scroll-row" id="serials-container"></div>
     </div>
 
     <!-- Video Player Modal -->
@@ -99,30 +81,24 @@
     </div>
 
     <script>
-        // Dummy Video IDs (Tum inhe apni pasand ke videos se badal sakte ho)
-        const dummyVideos = [
-            "dQw4w9WgXcQ", "9bZkp7q19f0", "kJQP7kiw5Fk", "3tmd-ClpJxA", "JGwWNGJdvx8",
-            "RgKAFK5djSk", "OPf0YbXqDm0", "CevxZvSJLk8", "09R8_2nJtjg", "fRh_vgS2dFE",
-            "7wtfhZwyrcc", "nfWlot6h_JM", "PT2_F-1esPk", "kffacxfA7G4", "u2wS1F0w3P8",
-            "2Vv-BfVoq4g", "hT_nvWreIhg", "60ItHLz5WEA", "e-ORhEE9VVg", "YQHsXMglC9A"
+        // Yahan tum apni movies/cartoons ke YouTube ID daal sakte ho
+        // Jaise: "youtube_video_id" (URL ke 'v=' ke baad wala part)
+        const moviesData = [
+            { title: "Thalapathy Vijay Movie", id: "dQw4w9WgXcQ" }, // Dummy ID, isko badalna
+            { title: "Movie 2", id: "9bZkp7q19f0" },
+            { title: "Movie 3", id: "kJQP7kiw5Fk" },
+            { title: "Movie 4", id: "3tmd-ClpJxA" },
+            { title: "Movie 5", id: "JGwWNGJdvx8" }
         ];
 
-        // Function to generate data dynamically
-        function generateData(count, prefix) {
-            let data = [];
-            for (let i = 1; i <= count; i++) {
-                let videoId = dummyVideos[i % dummyVideos.length]; // Cycle through dummy videos
-                data.push({ title: `${prefix} ${i}`, id: videoId });
-            }
-            return data;
-        }
+        const cartoonsData = [
+            { title: "Shiva Cartoon", id: "dQw4w9WgXcQ" }, // Dummy ID, isko badalna
+            { title: "Bablu Dablu", id: "9bZkp7q19f0" },
+            { title: "Cartoon 3", id: "kJQP7kiw5Fk" },
+            { title: "Cartoon 4", id: "3tmd-ClpJxA" },
+            { title: "Cartoon 5", id: "JGwWNGJdvx8" }
+        ];
 
-        // Generate 200 Movies, 100 Cartoons, 40 Serials
-        const moviesData = generateData(200, "Movie");
-        const cartoonsData = generateData(100, "Cartoon");
-        const serialsData = generateData(40, "Serial");
-
-        // Render Cards
         function renderCards(data, containerId) {
             const container = document.getElementById(containerId);
             let html = '';
@@ -143,9 +119,7 @@
 
         renderCards(moviesData, 'movies-container');
         renderCards(cartoonsData, 'cartoons-container');
-        renderCards(serialsData, 'serials-container');
 
-        // Video player functions
         function openPlayer(videoId) {
             const modal = document.getElementById('videoModal');
             const player = document.getElementById('videoPlayer');
@@ -156,7 +130,7 @@
         function closePlayer() {
             const modal = document.getElementById('videoModal');
             const player = document.getElementById('videoPlayer');
-            player.src = ""; 
+            player.src = "";
             modal.style.display = 'none';
         }
     </script>
