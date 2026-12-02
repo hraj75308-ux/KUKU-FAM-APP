@@ -6,11 +6,12 @@
     <title>KukuFam - Audio & Shows</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #000; color: #fff; font-family: Arial, sans-serif; overflow-x: hidden; }
+        body { background-color: #000; color: #fff; font-family: 'Arial', sans-serif; overflow-x: hidden; }
         
         /* Header */
         .header { padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; background: #111; position: sticky; top: 0; z-index: 100; }
         .logo { font-size: 28px; font-weight: bold; color: #ff0050; }
+        .logo span { color: white; }
         .nav-links { display: flex; gap: 20px; font-size: 14px; }
         .nav-links a { color: #fff; text-decoration: none; }
         .nav-links a:hover { color: #ff0050; }
@@ -20,8 +21,8 @@
         .hero { height: 400px; background: linear-gradient(to right, #000 30%, transparent), url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1920&auto=format&fit=crop') center/cover; display: flex; align-items: center; padding: 0 5%; }
         .hero-content { max-width: 500px; }
         .hero h1 { font-size: 48px; margin-bottom: 10px; }
-        .hero p { color: #ccc; margin-bottom: 20px; }
-        .play-btn { background: #ff0050; color: white; border: none; padding: 12px 24px; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .hero p { color: #ccc; margin-bottom: 20px; line-height: 1.5; }
+        .play-btn { background: #ff0050; color: white; border: none; padding: 12px 24px; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 
         /* Section Layout */
         .section { padding: 30px 5%; }
@@ -49,13 +50,19 @@
         .overlay button { background: #ff0050; color: white; border: none; padding: 8px; border-radius: 4px; font-weight: bold; cursor: pointer; width: 100%; }
         
         .card-title { margin-top: 5px; font-size: 14px; text-align: center; }
+
+        /* Video Player Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { width: 90%; max-width: 800px; position: relative; }
+        .close-btn { position: absolute; top: -40px; right: 0; color: white; font-size: 30px; cursor: pointer; }
+        iframe { width: 100%; height: 450px; border: none; border-radius: 10px; }
     </style>
 </head>
 <body>
 
     <!-- Header -->
     <div class="header">
-        <div class="logo">Kuku<span style="color:white;">Fam</span></div>
+        <div class="logo">Kuku<span>Fam</span></div>
         <div class="nav-links">
             <a href="#">Popular</a>
             <a href="#">Audiobooks</a>
@@ -70,7 +77,7 @@
         <div class="hero-content">
             <h1>PAKAL CHUPPAI</h1>
             <p>A horror thriller audio series. Unlock 3 Day Free Trial of exclusive premium membership for just ₹1!</p>
-            <button class="play-btn">▶ Start Free Trial</button>
+            <button class="play-btn" onclick="openPlayer('https://www.youtube.com/embed/dQw4w9WgXcQ')">▶ Start Free Trial</button>
         </div>
     </div>
 
@@ -85,7 +92,7 @@
                 <div class="overlay">
                     <h4>9 Principles Of Financial Management</h4>
                     <p>Business, Finance</p>
-                    <button>Play Now</button>
+                    <button onclick="openPlayer('https://www.youtube.com/embed/dQw4w9WgXcQ')">Play Now</button>
                 </div>
             </div>
             <!-- Card 2 -->
@@ -95,7 +102,7 @@
                 <div class="overlay">
                     <h4>Detective Ajay - Passenger</h4>
                     <p>Mystery, Thriller</p>
-                    <button>Play Now</button>
+                    <button onclick="openPlayer('https://www.youtube.com/embed/9bZkp7q19f0')">Play Now</button>
                 </div>
             </div>
             <!-- Card 3 -->
@@ -105,27 +112,7 @@
                 <div class="overlay">
                     <h4>Humnashkal</h4>
                     <p>Drama, Romance</p>
-                    <button>Play Now</button>
-                </div>
-            </div>
-            <!-- Card 4 -->
-            <div class="numbered-card">
-                <span class="number-text">4</span>
-                <img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?q=80&w=500&auto=format&fit=crop" alt="Show 4">
-                <div class="overlay">
-                    <h4>Mission Rebirth</h4>
-                    <p>Time Travel, Spy</p>
-                    <button>Play Now</button>
-                </div>
-            </div>
-            <!-- Card 5 -->
-            <div class="numbered-card">
-                <span class="number-text">5</span>
-                <img src="https://images.unsplash.com/photo-1505635330272-4e69b2a3c765?q=80&w=500&auto=format&fit=crop" alt="Show 5">
-                <div class="overlay">
-                    <h4>Doon - The Cursed Town</h4>
-                    <p>Horror, Mystery</p>
-                    <button>Play Now</button>
+                    <button onclick="openPlayer('https://www.youtube.com/embed/kJQP7kiw5Fk')">Play Now</button>
                 </div>
             </div>
         </div>
@@ -135,48 +122,68 @@
     <div class="section">
         <h2 class="section-title">More Recommended</h2>
         <div class="scroll-row">
-            <!-- Normal Card 1 -->
             <div class="card">
                 <img src="https://images.unsplash.com/photo-1505682634904-1da3c4e2e3b7?q=80&w=500&auto=format&fit=crop" alt="Show 6">
                 <div class="overlay">
                     <h4>The Half Death</h4>
                     <p>Murder Mystery, Police</p>
-                    <button>Play Now</button>
+                    <button onclick="openPlayer('https://www.youtube.com/embed/dQw4w9WgXcQ')">Play Now</button>
                 </div>
                 <div class="card-title">The Half Death</div>
             </div>
-            <!-- Normal Card 2 -->
             <div class="card">
                 <img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?q=80&w=500&auto=format&fit=crop" alt="Show 7">
                 <div class="overlay">
                     <h4>Smoke and Ashes</h4>
                     <p>Analysis, History</p>
-                    <button>Play Now</button>
+                    <button onclick="openPlayer('https://www.youtube.com/embed/9bZkp7q19f0')">Play Now</button>
                 </div>
                 <div class="card-title">Smoke and Ashes</div>
             </div>
-            <!-- Normal Card 3 -->
             <div class="card">
                 <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=500&auto=format&fit=crop" alt="Show 8">
                 <div class="overlay">
                     <h4>Broadcast 24</h4>
                     <p>Time Travel, Framed</p>
-                    <button>Play Now</button>
+                    <button onclick="openPlayer('https://www.youtube.com/embed/kJQP7kiw5Fk')">Play Now</button>
                 </div>
                 <div class="card-title">Broadcast 24</div>
-            </div>
-            <!-- Normal Card 4 -->
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=500&auto=format&fit=crop" alt="Show 9">
-                <div class="overlay">
-                    <h4>Ghost Murders</h4>
-                    <p>Courtroom, Superstition</p>
-                    <button>Play Now</button>
-                </div>
-                <div class="card-title">Ghost Murders</div>
             </div>
         </div>
     </div>
 
+    <!-- Video Player Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePlayer()">&times;</span>
+            <iframe id="videoPlayer" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Video player kholne ka function
+        function openPlayer(videoUrl) {
+            const modal = document.getElementById('videoModal');
+            const player = document.getElementById('videoPlayer');
+            player.src = videoUrl + "?autoplay=1";
+            modal.style.display = 'flex';
+        }
+
+        // Video player band karne ka function
+        function closePlayer() {
+            const modal = document.getElementById('videoModal');
+            const player = document.getElementById('videoPlayer');
+            player.src = ""; // Video stop karne ke liye
+            modal.style.display = 'none';
+        }
+
+        // Modal ke bahar click karne par band karo
+        window.onclick = function(event) {
+            const modal = document.getElementById('videoModal');
+            if (event.target == modal) {
+                closePlayer();
+            }
+        }
+    </script>
 </body>
 </html>
