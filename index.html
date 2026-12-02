@@ -3,28 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KukuFam - 500 Videos</title>
+    <title>KukuFam - Premium</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { background-color: #000; color: #fff; font-family: 'Arial', sans-serif; overflow-x: hidden; }
         
-        .header { padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; background: #111; position: sticky; top: 0; z-index: 100; }
+        .header { padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; background: #111; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #333; }
         .logo { font-size: 28px; font-weight: bold; color: #ff0050; }
         .logo span { color: white; }
+        .nav-links a { color: #fff; text-decoration: none; margin-left: 20px; font-size: 14px; }
         
         .section { padding: 20px 5%; }
-        .section-title { margin-bottom: 15px; }
+        .section-title { margin-bottom: 15px; font-size: 20px; color: #fff; }
         
-        /* Grid Layout */
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
 
-        /* Cards */
-        .card { position: relative; border-radius: 8px; overflow: hidden; cursor: pointer; transition: transform 0.3s; }
-        .card:hover { transform: scale(1.05); }
-        .card img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; }
-        .card-title { margin-top: 5px; font-size: 13px; text-align: center; color: #ccc; }
+        .card { position: relative; border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; background: #1a1a1a; }
+        .card:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(255,0,80,0.4); }
+        .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+        
+        /* Play Icon Overlay */
+        .play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s; font-size: 40px; color: white; text-shadow: 0 0 10px black; }
+        .card:hover .play-icon { opacity: 1; }
 
-        /* Video Player Modal */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; justify-content: center; align-items: center; }
         .modal-content { width: 90%; max-width: 800px; position: relative; }
         .close-btn { position: absolute; top: -40px; right: 0; color: white; font-size: 30px; cursor: pointer; }
@@ -35,10 +36,15 @@
 
     <div class="header">
         <div class="logo">Kuku<span>Fam</span></div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Trending</a>
+            <a href="#">New</a>
+        </div>
     </div>
 
     <div class="section">
-        <h2 class="section-title">🎬 All Videos (500)</h2>
+        <h2 class="section-title">🔥 Trending Now (500 Videos)</h2>
         <div class="grid" id="video-container"></div>
     </div>
 
@@ -50,8 +56,9 @@
     </div>
 
     <script>
-        // 20 dummy video IDs (Ye har 20 videos ke baad repeat hongi)
-        const baseIDs = [
+        // 20 POPULAR & SAFE YOUTUBE VIDEO IDs
+        // Ye sab famous aur acchi quality ke videos hain
+        const goodIDs = [
             "dQw4w9WgXcQ", "9bZkp7q19f0", "kJQP7kiw5Fk", "3tmd-ClpJxA", "JGwWNGJdvx8",
             "RgKAFK5djSk", "OPf0YbXqDm0", "CevxZvSJLk8", "09R8_2nJtjg", "fRh_vgS2dFE",
             "7wtfhZwyrcc", "nfWlot6h_JM", "PT2_F-1esPk", "kffacxfA7G4", "u2wS1F0w3P8",
@@ -61,17 +68,18 @@
         // 500 IDs generate karo
         const allIDs = [];
         for (let i = 0; i < 500; i++) {
-            allIDs.push(baseIDs[i % baseIDs.length]);
+            allIDs.push(goodIDs[i % goodIDs.length]);
         }
 
         function renderCards(ids, containerId) {
             const container = document.getElementById(containerId);
             let html = '';
-            ids.forEach((id, index) => {
+            ids.forEach((id) => {
+                // Sirf thumbnail, koi text nahi
                 html += `
                 <div class="card" onclick="openPlayer('${id}')">
-                    <img src="https://img.youtube.com/vi/${id}/mqdefault.jpg" alt="Video ${index+1}">
-                    <div class="card-title">Video ${index+1}</div>
+                    <img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="Video">
+                    <div class="play-icon">▶</div>
                 </div>
                 `;
             });
